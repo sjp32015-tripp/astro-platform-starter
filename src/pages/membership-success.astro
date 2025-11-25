@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Welcome - Membership Created">
+    <div class="hero">
+        <div class="mb-8 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-500/20 mb-6">
+                <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h1 class="mb-6">Welcome to the Community!</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                Your free membership has been created successfully. You now have access to exclusive content.
+            </p>
+        </div>
+    </div>
+
+    <div class="card mt-12 max-w-2xl mx-auto text-center">
+        <h2 class="mb-6 text-red-500">What's Next?</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">
+            You can now access THE POWERS PARADOX and other premium resources.
+            We'll send you a confirmation email shortly.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/powers-paradox" class="btn btn-lg">
+                Access THE POWERS PARADOX
+            </a>
+            <a href="/" class="btn btn-lg bg-gray-700 hover:bg-gray-600">
+                Return Home
+            </a>
+        </div>
+    </div>
+</Layout>
+
+<script>
+    // Store membership status in localStorage
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('membershipActive', 'true');
+        localStorage.setItem('membershipDate', new Date().toISOString());
+    }
+</script>
